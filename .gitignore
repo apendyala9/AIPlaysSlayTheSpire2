@@ -1,3 +1,5 @@
 .venv/
 .vscode
 pyrightconfig.json
+.env
+__pycache__/
