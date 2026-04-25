@@ -22,15 +22,12 @@ def main():
         print("Slay the Spire 2 is NOT running.")
 
     while slay_process_found:
-        wait_for_idle_state()
-        #TODO: Take screenshot
-        screenshot = takeScreenshot()
+        idle_state = wait_for_idle_state()
         #TODO: Process screenshot
-        annotated_screenshot, boxes = boundBox(screenshot)
+        annotated_screenshot, boxes = boundBox(idle_state)
         print(f"Detected objects: {len(boxes)}")
         os.makedirs("Images", exist_ok=True)
         cv2.imwrite(f"Images/screenshot_{time.time()}.png", annotated_screenshot)
-        #TODO: Process screenshot
         #TODO: Make a decision
         #TODO: Perform action
         if not slay_process.is_running():

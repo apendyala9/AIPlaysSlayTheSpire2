@@ -11,6 +11,6 @@ def wait_for_idle_state():
             difference = np.mean(cv2.absdiff(prev, curr))
             if difference < 2:  # tune this
                 print("Idle state detected")
-                return True
+                return curr
         prev = curr
         time.sleep(0.1)
